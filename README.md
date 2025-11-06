@@ -1,3 +1,6 @@
+# Starting the app
+go to root folder of the project and run "node server.js"
+
 # Assignment: 🎰 Slot
 
 ## 📖 Description
