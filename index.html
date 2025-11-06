@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Game</title>
+    <style>
+        @font-face {
+            font-family: 'Intro-Regular';
+            src: url('Content/Fonts/Intro-Regular.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+        
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        (function($) {
+            const originalCss = $.fn.css;
+            $.fn.css = function(prop, value) {
+                if (typeof prop === 'string' && (prop === 'transform' || prop === '-webkit-transform')) {
+                    if (value !== undefined) {
+                        return originalCss.call(this, prop, value);
+                    }
+                    const result = originalCss.call(this, prop);
+                    if (!result || result === 'none') {
+                        return 'matrix(1, 0, 0, 1, 0, 0)';
+                    }
+                    return result;
+                }
+                return originalCss.apply(this, arguments);
+            };
+        })(jQuery);
+    </script>
+    <script src="./Content/Scripts/Lib/pixi.js"></script>
+    <script src="./Content/Scripts/Lib/pixi-spine.js"></script>
+    <script src="./Content/Scripts/Api/fake.api.js"></script>
+    <script src="./Content/Scripts/Reel.js"></script>
+    <script src="./Content/Scripts/Game.js"></script>
+    <script src="./Content/Scripts/index.js"></script>
+</body>
+</html>
